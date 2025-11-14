@@ -1,0 +1,135 @@
+@import '../../../../assets/styles/variables';
+@import '../../../../assets/styles/mixins';
+
+.orders {
+  padding-top: 50px;
+  padding-bottom: 156px;
+
+  .container {
+    .orders-title {
+      @include head-lora-32;
+      margin-bottom: 18px;
+    }
+
+    .orders-switch {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      margin-bottom: 50px;
+
+      a {
+        text-decoration: none;
+        border-bottom: 2px solid #B6D5B9;
+        padding: 12px 15px;
+        font-family: 'Lora', sans-serif;
+        font-weight: 400;
+        font-size: 26px;
+        color: $green-text-color;
+        cursor: pointer;
+
+        &.active {
+          border-bottom: 3px solid #519057;
+        }
+      }
+    }
+
+    .orders-form-block {
+      color: $gray-text-color;
+
+      .orders-form-label {
+        font-weight: 500;
+        margin-bottom: 14px;
+      }
+
+      .orders-form-description {
+        margin-bottom: 21px;
+      }
+    }
+
+    .orders-empty {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+
+      span {
+        font-size: 20px;
+      }
+
+      .button {
+        width: 255px;
+      }
+    }
+
+    .orders-items {
+      .order-item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 46px 0;
+        border-bottom: 1px solid #E7F1E8;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .order-item-ordinal {
+          min-width: 220px;
+          font-size: 20px;
+          text-decoration-line: underline;
+          color: #111111;
+          margin-right: 100px;
+        }
+
+        .order-item-info {
+          color: #ADADAD;
+          min-width: 316px;
+          margin-right: 113px;
+
+          .info-total-count {
+            margin-bottom: 12px;
+            margin-left: -10px;
+          }
+
+          .info-items {
+            line-height: 130%;
+
+            tr {
+              display: flex;
+              align-items: baseline;
+              gap: 10px;
+
+              .info-item-name {
+                width: 211px;
+              }
+
+              .info-item-count {
+                width: 105px;
+              }
+            }
+
+          }
+        }
+
+        .info-status {
+          text-align: center;
+          box-sizing: border-box;
+          padding: 8px 24px;
+          border: 1px solid;
+          border-radius: 50px;
+          margin-right: 160px;
+        }
+
+        .info-total-amount {
+          width: 109px;
+
+          font-weight: 600;
+          font-size: 22px;
+          color: $gray-text-color;
+        }
+      }
+    }
+  }
+}

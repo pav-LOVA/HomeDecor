@@ -1,0 +1,55 @@
+<div class="orders">
+  <div class="container">
+    <div class="personal-title orders-title">
+      Личный кабинет
+    </div>
+    <div class="personal-pages-selector orders-switch">
+      <a class="personal-page" routerLink="/profile">Личные данные</a>
+      <a class="personal-page active">Ваши заказы</a>
+    </div>
+    <div class="orders-form-block">
+      <div class="orders-form-label">
+        Ваши заказы
+      </div>
+      <div class="orders-form-description">
+        Здесь отображается история ваших заказов.
+      </div>
+    </div>
+
+    <div class="orders-empty" *ngIf="!orders || orders.length === 0">
+      <span>У вас еще нет заказов</span>
+      <div class="button" routerLink="/catalog">В каталог</div>
+    </div>
+
+    <div class="orders-items" *ngIf="orders && orders.length > 0">
+      <div class="order-item" *ngFor="let order of orders; let i = index">
+        <div class="order-item-ordinal">
+          Заказ №{{ i + 1 }}
+        </div>
+
+        <div class="order-item-info" *ngIf="order.items && order.items.length > 0">
+          <div class="info-total-count">
+            Кол-во товаров: {{ order.items.length }}
+          </div>
+
+          <table class="info-items">
+            <tr *ngFor="let item of order.items">
+              <td class="info-item-point">&#183;</td>
+              <td class="info-item-name">{{ item.name }}</td>
+              <td class="info-item-count">{{ item.quantity }} шт.</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="info-status"
+             style="border-color: {{order.color}}; color:{{order.color}}">
+          {{ order.statusRu }}
+        </div>
+
+        <div class="info-total-amount">
+          {{ order.totalAmount }} BYN
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+@import '../../../../assets/styles/variables';
+@import '../../../../assets/styles/mixins';
+
+.catalog {
+  padding-top: 100px;
+  padding-bottom: 110px;
+
+  .container {
+    .catalog-title {
+      @include head-lora-36;
+      color: $green-text-color;
+      margin-bottom: 33px;
+      margin-left: 317px;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-left: 317px;
+
+      .catalog-applied-filters {
+        display: flex;
+        flex-wrap: wrap;
+
+        .catalog-applied-filter {
+          display: flex;
+          align-items: center;
+          box-sizing: border-box;
+          padding: 8px 14px;
+          border: 1px solid #E7F1E8;
+          border-radius: 50px;
+          //font-family: 'Montserrat', sans-serif;
+          //font-weight: 400;
+          //font-size: 16px;
+          color: $gray-text-color;
+          margin-right: 10px;
+          margin-bottom: 10px;
+
+          a {
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            margin-left: 8px;
+          }
+        }
+      }
+
+      .catalog-sorting {
+        width: 190px;
+        min-width: 190px;
+        box-sizing: border-box;
+        position: relative;
+        cursor: pointer;
+
+        .catalog-sorting-head {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          color: $gray-text-color;
+          padding: 12px 0 12px 23px;
+
+          span {
+            margin-right: 8px;
+          }
+        }
+
+        .catalog-sorting-body {
+          position: absolute;
+          width: 100%;
+          box-sizing: border-box;
+          z-index: 20;
+          display: none;
+          padding: 12px 23px;
+          background: #F5F5F5;
+          border-radius: 0 0 5px 5px;
+          color: #8E8E8E;
+
+          .catalog-sorting-item {
+            margin-bottom: 14px;
+            cursor: pointer;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            &.active, &:hover {
+              color: #313131;
+            }
+          }
+        }
+
+        &.open {
+          margin-right: 8px;
+          width: 257px;
+          min-width: 257px;
+
+          .catalog-sorting-head {
+            color: #000;
+            background: #EBEBEB;
+            border-radius: 5px 5px 0 0;
+            box-sizing: border-box;
+            padding: 12px 23px;
+            justify-content: space-between;
+          }
+
+          .catalog-sorting-body {
+            display: block;
+          }
+
+        }
+      }
+    }
+
+    .catalog-layout {
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      //position: relative;
+
+      .catalog-filters {
+        width: 257px;
+        min-width: 257px;
+        margin-right: 58px;
+        position: sticky;
+        top: 15px;
+      }
+
+      .catalog-products {
+        //display: grid;
+        //grid-template-columns: repeat(3, 1fr);
+        gap: 30px 26px;
+        display: flex;
+        flex-wrap: wrap;
+
+        .none {
+          padding: 10px;
+          box-sizing: border-box;
+          border: 1px solid #E7F1E8;
+          box-shadow: #a6abb2b5 4px 4px 9px 0;
+          border-radius: 5px;
+        }
+      }
+    }
+
+    .pagination {
+      margin-top: 79px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .pagination-arrow {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      .pagination-pages {
+        margin: 0 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        .pagination-page {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-decoration: none;
+          width: 60px;
+          height: 60px;
+          font-size: 20px;
+          color: $gray-text-color;
+          cursor: pointer;
+
+          &.active {
+            background: #B6D5B9;
+            border-radius: 50%;
+            box-sizing: border-box;
+          }
+        }
+      }
+    }
+  }
+}

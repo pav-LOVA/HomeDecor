@@ -1,0 +1,74 @@
+@import 'variables';
+@import 'global';
+
+.auth-form {
+  margin-top: 50px;
+  margin-bottom: 110px;
+
+  .auth-title {
+    font-family: 'Lora', sans-serif;
+    font-weight: 400;
+    font-size: 36px;
+    color: $green-text-color;
+    margin-bottom: 35px;
+  }
+
+  .auth-inputs {
+    margin-bottom: 30px;
+
+    .auth-input {
+      margin-bottom: 8px;
+
+      input {
+        width: 422px;
+      }
+    }
+
+    .auth-checkbox {
+      display: flex;
+      align-items: baseline;
+      max-width: 422px;
+
+      input {
+        margin: 0;
+      }
+
+      label {
+        font-family: 'Montserrat', sans-serif;
+        font-style: normal;
+        font-size: 16px;
+        line-height: 130%;
+        color: $gray-text-color;
+        margin-left: 10px;
+
+        a {
+          text-decoration: none;
+          color: #519157;
+        }
+      }
+    }
+
+  }
+
+  .auth-button {
+    margin-top: 30px;
+
+    button.button {
+      width: 422px;
+    }
+  }
+
+  .auth-link {
+    margin-top: 8px;
+    font-family: 'Montserrat', sans-serif;
+     font-weight: 400;
+    font-size: 16px;
+    color: $gray-text-color;
+
+    a {
+      margin-left: 5px;
+      color: #519157;
+      text-decoration: none;
+    }
+  }
+}

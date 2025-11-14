@@ -1,0 +1,90 @@
+@import '../../../../assets/styles/variables';
+@import '../../../../assets/styles/mixins';
+
+.favorite {
+  padding-top: 50px;
+  padding-bottom: 110px;
+
+  .container {
+    .favorite-title {
+      @include head-lora-36;
+      color: $green-text-color;
+      margin-bottom: 35px;
+    }
+
+    .favorite-empty {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+
+      span {
+        font-size: 20px;
+      }
+
+      .button {
+        width: 255px;
+      }
+    }
+
+    .favorite-products {
+      .favorite-product {
+        display: flex;
+        align-items: center;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #E7F1E8;
+
+        &:first-child {
+          border-top: none;
+          margin-top: 0;
+          padding-top: 0;
+        }
+
+        .favorite-product-image {
+          background-size: cover;
+          background-position: center;
+          justify-content: space-between;
+          width: 100px;
+          height: 100px;
+          margin-right: 24px;
+          border-radius: 5px;
+        }
+
+        .favorite-product-name {
+          line-height: 130%;
+          color: $gray-text-color;
+          width: 500px;
+          font-size: 20px;
+        }
+
+        .favorite-product-price {
+          margin-left: 87px;
+          margin-right: 143px;
+          font-weight: 600;
+          font-size: 22px;
+          color: $gray-text-color;
+          width: 150px;
+        }
+
+        .favorite-product-actions {
+          width: 160px;
+          margin-right: 60px;
+
+          .button {
+            width: 100%;
+          }
+        }
+
+        .favorite-product-remove {
+          cursor: pointer;
+        }
+      }
+
+
+
+    }
+  }
+}

@@ -1,0 +1,249 @@
+@import "../../../assets/styles/variables";
+@import "../../../assets/styles/mixins";
+
+.main {
+  background-image: url("../../../assets/images/page/main.png");
+  background-repeat: no-repeat;
+  background-position-x: calc(50% + 210px);
+  padding-top: 58px;
+  padding-bottom: 231px;
+
+  .container {
+    .main-title {
+      font-family: 'Lora', sans-serif;
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 130%;
+      color: #2A592E;
+      margin-bottom: 67px;
+    }
+
+    .main-text {
+      font-size: 18px;
+      line-height: 140%;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: $green-text-color;
+      max-width: 528px;
+    }
+  }
+}
+
+.offers {
+  background-color: #A4CBA3;
+  padding: 80px 0;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+
+    .offer {
+      width: 600px;
+      height: 250px;
+      padding: 35px 35px 0 35px;
+      background: #FFFFFF;
+      border-radius: 5px;
+      box-sizing: border-box;
+
+      .offer-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 130%;
+        color: $green-text-color;
+      }
+
+      .offer-content {
+        display: flex;
+
+        .offer-text {
+          font-family: 'Montserrat', sans-serif;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 130%;
+          color: $green-text-color;
+        }
+      }
+
+      &.offer-insta {
+        .offer-image {
+          margin-top: 35px;
+        }
+
+        .offer-text {
+          margin-top: 16px;
+          max-width: 236px;
+          margin-left: 58px;
+        }
+
+        .offer-button {
+          margin-left: 168px;
+          margin-top: 22px;
+
+          .button {
+            width: 228px;
+          }
+
+        }
+      }
+
+      &.offer-collection {
+        .offer-title {
+          max-width: 362px;
+        }
+
+        .offer-image {
+          margin-top: 12px;
+          margin-left: 81px;
+        }
+
+        .offer-button {
+          margin-top: 75px;
+          margin-left: 44px;
+
+          .button {
+            width: 177px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.best-products {
+  margin: 120px 0 130px 0;
+}
+
+.info {
+  background-color: #A4CBA3;
+  background-image: url("../../../assets/images/page/info-bg.png");
+  background-repeat: no-repeat;
+  background-position-x: calc(50% + 340px);
+  padding: 80px 0;
+
+  .container {
+    .info-title {
+      @include head-lora-32;
+      margin-bottom: 5px;
+    }
+
+    .info-item {
+      margin-top: 35px;
+      color: #000;
+      max-width: 442px;
+
+      .info-image {
+        margin-bottom: 30px;
+      }
+
+      .info-text {
+        font-size: 16px;
+        line-height: 130%;
+
+        .info-text-main {
+          font-family: 'Montserrat', sans-serif;
+          font-style: normal;
+          font-weight: 400;
+        }
+
+        .info-text-extra {
+          margin-top: 8px;
+          font-family: 'Montserrat', sans-serif;
+          font-style: italic;
+          font-weight: 300;
+        }
+      }
+
+      &.info-delivery .info-text {
+        margin-bottom: 16px;
+      }
+
+      &.info-payment .info-text {
+        margin-bottom: 10px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+.reviews {
+  margin-top: 130px;
+  margin-bottom: 125px;
+
+  .container {
+    .reviews-title {
+      @include head-lora-32;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .reviews-carousel {
+      position: relative;
+
+      .review-item {
+        padding: 30px;
+        box-sizing: border-box;
+        border: 2px solid #2A592E;
+        border-radius: 10px;
+        width: 396px;
+        height: 267px;
+        margin-bottom: 5px;
+
+        .review-item-head {
+          display: flex;
+          align-items: center;
+
+          .review-item-image {
+            border-radius: 50%;
+            box-sizing: border-box;
+            margin-right: 26px;
+            background-position: center;
+            background-size: cover;
+            width: 60px;
+            height: 60px;
+          }
+
+          .review-item-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: $green-text-color;
+          }
+        }
+
+        .review-item-text {
+          margin-top: 15px;
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 140%;
+          color: $gray-text-color;
+        }
+      }
+
+      .reviews-carousel-arrows {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1290px;
+        position: absolute;
+        top: 118px;
+        right: -41px;
+
+        a {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+.map {
+  iframe {
+    vertical-align: bottom;
+  }
+}

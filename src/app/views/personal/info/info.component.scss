@@ -1,0 +1,165 @@
+@import '../../../../assets/styles/variables';
+@import '../../../../assets/styles/mixins';
+
+.info {
+  padding-top: 50px;
+  padding-bottom: 128px;
+  position: relative;
+  overflow: hidden;
+
+  .container {
+    .info-title {
+      @include head-lora-32;
+      margin-bottom: 18px;
+    }
+
+    .info-switch {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      margin-bottom: 50px;
+
+      a {
+        text-decoration: none;
+        border-bottom: 2px solid #B6D5B9;
+        padding: 12px 15px;
+        font-family: 'Lora', sans-serif;
+        font-weight: 400;
+        font-size: 26px;
+        color: $green-text-color;
+
+        &.active {
+          border-bottom: 3px solid #519057;
+        }
+      }
+    }
+
+    .info-form {
+      max-width: 646px;
+
+      .info-form-block {
+        .info-form-label {
+          font-weight: 500;
+          color: $gray-text-color;
+          margin-bottom: 20px;
+          margin-top: 30px;
+        }
+
+        .info-form-description {
+          line-height: 130%;
+          margin-bottom: 20px;
+        }
+
+        .info-form-inputs {
+          display: grid;
+          gap: 8px;
+
+          input[type=text] {
+            height: 53px;
+          }
+
+          input {
+            padding: 17.5px 20px;
+            box-sizing: border-box;
+            border: 1.5px solid #2A592E;
+            border-radius: 3px;
+          }
+
+          &.personal-data-inputs {
+            grid-template-columns: repeat(3, 210px);
+          }
+
+          &.address-inputs {
+            grid-template-columns: repeat(2, 125px) 162px;
+            grid-template-rows: 1fr 1fr;
+            grid-template-areas:
+                'street street street'
+                'house entrance apart';
+
+            .street {
+              grid-area: street;
+            }
+
+            .house {
+              grid-area: house;
+            }
+
+            .entrance {
+              grid-area: entrance;
+            }
+
+            .apart {
+              grid-area: apart;
+            }
+
+            &:first-child {
+              width: 100%;
+            }
+          }
+        }
+
+        .info-form-types {
+          display: flex;
+          align-items: center;
+          max-width: 340px;
+          font-size: 18px;
+          border: 1px solid #519057;
+          border-radius: 3px;
+          box-sizing: border-box;
+          text-align: center;
+          color: $gray-text-color;
+
+          .info-form-type {
+            width: 164px;
+            padding: 13px 35px;
+            cursor: pointer;
+            background: transparent;
+
+            &.active {
+              background: #519157;
+              color: #FFFFFF;
+            }
+          }
+        }
+
+        .info-form-radios {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+          justify-content: center;
+          flex-direction: column;
+          color: $gray-text-color;
+          margin-bottom: 30px;
+
+          .info-form-radio {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            input:checked + label {
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+
+    .info-actions{
+      width: 169px;
+      .button {
+        width: 100%;
+      }
+    }
+  }
+
+  .info-image {
+    position: absolute;
+    bottom: 0;
+    right: calc(50% - 700px);
+    z-index: -1;
+
+    img {
+      vertical-align: bottom;
+    }
+  }
+}

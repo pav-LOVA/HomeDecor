@@ -1,0 +1,82 @@
+<div class="info">
+  <div class="container">
+    <div class="personal-title info-title">
+      Личный кабинет
+    </div>
+    <div class="personal-pages-selector info-switch">
+      <a class="personal-page active">Личные данные</a>
+      <a class="personal-page" routerLink="/orders">Ваши заказы</a>
+    </div>
+
+    <div class=" info-form" [formGroup]="userInfoForm">
+      <div class=" info-form-block">
+        <div class=" info-form-label">Личные данные</div>
+        <div class="info-form-description">
+          Введённые данные автоматически подставятся при <br>
+          оформлении заказа.
+        </div>
+        <div class=" info-form-inputs personal-data-inputs">
+          <input type="text" class='input' placeholder="Фамилия" formControlName="lastName" [ngStyle]="{'border-color': ( userInfoForm.get('lastName')?.invalid && ( userInfoForm.get('lastName')?.touched ||  userInfoForm.get('lastName')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input' placeholder="Имя" formControlName="firstName" [ngStyle]="{'border-color': ( userInfoForm.get('firstName')?.invalid && ( userInfoForm.get('firstName')?.touched ||  userInfoForm.get('firstName')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input' placeholder="Отчество" formControlName="fatherName" [ngStyle]="{'border-color': ( userInfoForm.get('fatherName')?.invalid && ( userInfoForm.get('fatherName')?.touched ||  userInfoForm.get('fatherName')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input' placeholder="Телефон" formControlName="phone" [ngStyle]="{'border-color': ( userInfoForm.get('phone')?.invalid && ( userInfoForm.get('phone')?.touched ||  userInfoForm.get('phone')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input' placeholder="E-mail" formControlName="email" [ngStyle]="{'border-color': ( userInfoForm.get('email')?.invalid && ( userInfoForm.get('email')?.touched ||  userInfoForm.get('email')?.dirty)) ? 'red' : ''}">
+        </div>
+      </div>
+
+      <div class=" info-form-block">
+        <div class=" info-form-label">
+          Адрес доставки
+        </div>
+        <div class=" info-form-inputs address-inputs">
+          <input type="text" class='input street' placeholder="Улица" formControlName="street" [ngStyle]="{'border-color': ( userInfoForm.get('street')?.invalid && ( userInfoForm.get('street')?.touched ||  userInfoForm.get('street')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input house' placeholder="№ дома" formControlName="house" [ngStyle]="{'border-color': ( userInfoForm.get('house')?.invalid && ( userInfoForm.get('house')?.touched ||  userInfoForm.get('house')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input entrance' placeholder="Подъезд" formControlName="entrance" [ngStyle]="{'border-color': ( userInfoForm.get('entrance')?.invalid && ( userInfoForm.get('entrance')?.touched ||  userInfoForm.get('entrance')?.dirty)) ? 'red' : ''}">
+          <input type="text" class='input apart' placeholder="№ квартиры" formControlName="apartment" [ngStyle]="{'border-color': ( userInfoForm.get('apartment')?.invalid && ( userInfoForm.get('apartment')?.touched ||  userInfoForm.get('apartment')?.dirty)) ? 'red' : ''}">
+        </div>
+      </div>
+
+      <div class=" info-form-block">
+        <div class=" info-form-label">
+          Предпочитаемый способ доставки
+        </div>
+        <div class=" info-form-types">
+<!--          <div class=" info-form-type" formControlName="deliveryType" [class.active]="userInfoForm.get('deliveryType')?.value === deliveryTypes.delivery" (click)="changeDeliveryType(deliveryTypes.delivery)">Курьером</div>-->
+<!--          <div class=" info-form-type" formControlName="deliveryType" [class.active]="userInfoForm.get('deliveryType')?.value === deliveryTypes.self" (click)="changeDeliveryType(deliveryTypes.self)">Самовывоз</div>-->
+
+          <div class=" info-form-type" [class.active]="deliveryType === deliveryTypes.delivery" (click)="changeDeliveryType(deliveryTypes.delivery)">Курьером</div>
+          <div class=" info-form-type" [class.active]="deliveryType === deliveryTypes.self" (click)="changeDeliveryType(deliveryTypes.self)">Самовывоз</div>
+        </div>
+      </div>
+
+      <div class=" info-form-block">
+        <div class=" info-form-label">
+          Предпочитаемый способ оплаты
+        </div>
+        <div class=" info-form-radios">
+          <div class=" info-form-radio custom-radio">
+            <input type="radio" id="card" value="{{paymentTypes.cardOnline}}" formControlName="paymentType">
+            <label for="card">Оплата банковской картой в интернет-магазине</label>
+          </div>
+          <div class=" info-form-radio custom-radio">
+            <input type="radio" id="cashless" value="{{paymentTypes.cardToCourier}}" formControlName="paymentType">
+            <label for="cashless">Безналичный расчет при получении</label>
+          </div>
+          <div class=" info-form-radio custom-radio">
+            <input type="radio" id="cash" value="{{paymentTypes.cashToCourier}}" formControlName="paymentType">
+            <label for="cash">Наличный расчет при получении</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-actions">
+        <button class="button" [disabled]="!(userInfoForm.dirty && userInfoForm.valid)" (click)="updateUserInfo()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-image">
+    <img src="../../../../assets/images/page/main.png">
+  </div>
+
+</div>
