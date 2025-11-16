@@ -23,6 +23,8 @@ export class ProductCardComponent implements OnInit {
 
   @Input() isLight: boolean = false;
 
+  isLogged: boolean = false;
+
   @Input() countInCart: number | undefined = 0;
   // isInCart: boolean = false;
 
@@ -31,12 +33,17 @@ export class ProductCardComponent implements OnInit {
               private _snackBar: MatSnackBar,
               private favoriteService: FavoriteService,
               private router: Router,) {
+    this.isLogged = this.authService.getIsLoggedIn();
   }
 
   ngOnInit(): void {
     if (this.countInCart && this.countInCart > 1) {
       this.count = this.countInCart;
     }
+
+    this.authService.isLogged$.subscribe((isLoggedIn: boolean) => {
+      this.isLogged = isLoggedIn;
+    })
   }
 
   addToCart() {

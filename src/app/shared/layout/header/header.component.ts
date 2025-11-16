@@ -36,8 +36,7 @@ export class HeaderComponent implements OnInit {
               private _snackBar: MatSnackBar,
               private router: Router,
               private cartService: CartService,
-              private productService: ProductService,
-              private loaderService: LoaderService) {
+              private productService: ProductService) {
     this.isLogged = this.authService.getIsLoggedIn();
   }
 

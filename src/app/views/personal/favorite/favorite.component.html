@@ -13,9 +13,19 @@
 
           <div class="favorite-product-price">{{ favorite.price }} BYN</div>
 
+
           <div class="favorite-product-actions">
-            <button class="button" routerLink="/catalog/{{favorite.url}}">Открыть</button>
+            <div class="favorite-count" *ngIf="favorite.countInCart !== null">
+              <app-count-selector [count]="favorite.countInCart" (onCountChange)="updateCart(favorite, $event)"></app-count-selector>
+            </div>
+
+            <button class="button" *ngIf="favorite.countInCart === null" (click)="addToCart(favorite)">В корзину</button>
+            <button class="button button-transparent button-in-cart" *ngIf="favorite.countInCart !== null" (click)="removeFromCart(favorite)">
+              <span>В корзине</span>
+              <span>Удалить</span>
+            </button>
           </div>
+
 
           <div class="favorite-product-remove" (click)="removeFromFavorites(favorite.id)">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">

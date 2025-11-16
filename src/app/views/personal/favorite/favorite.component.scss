@@ -56,13 +56,13 @@
         .favorite-product-name {
           line-height: 130%;
           color: $gray-text-color;
-          width: 500px;
+          width: 350px;
           font-size: 20px;
+          margin-right: 87px;
         }
 
         .favorite-product-price {
-          margin-left: 87px;
-          margin-right: 143px;
+          margin-right: 103px;
           font-weight: 600;
           font-size: 22px;
           color: $gray-text-color;
@@ -70,16 +70,24 @@
         }
 
         .favorite-product-actions {
-          width: 160px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 20px;
+          width: 350px;
           margin-right: 60px;
 
           .button {
-            width: 100%;
+            width: 160px;
           }
         }
 
         .favorite-product-remove {
           cursor: pointer;
+        }
+
+        .favorite-count {
+          margin-right: 40px;
         }
       }
 
