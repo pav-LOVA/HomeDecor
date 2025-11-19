@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {ProductService} from "../../../shared/services/product.service";
 import {ProductType} from "../../../../types/product.type";
 import {CategoryService} from "../../../shared/services/category.service";
@@ -201,6 +201,10 @@ export class CatalogComponent implements OnInit {
   }
 
   openNextPage() {
+    if (!this.activeParams.page) {
+      this.activeParams.page = 1;
+    }
+
     if (this.activeParams.page && this.activeParams.page < this.pages.length) {
       this.activeParams.page++;
       this.router.navigate(['/catalog'], {
@@ -209,5 +213,11 @@ export class CatalogComponent implements OnInit {
     }
   }
 
+  @HostListener('document:click', ['$event'])
+  click(event: Event) {
+    if (this.sortingOpen && (event.target as HTMLElement).className.indexOf('catalog-sorting') === -1) {
+      this.sortingOpen = false;
+    }
+  }
 
 }

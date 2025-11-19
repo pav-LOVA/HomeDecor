@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, HostListener} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {AuthService} from "../../../core/auth/auth.service";
 import {DefaultResponseType} from "../../../../types/default-response.type";
 import {ProductType} from "../../../../types/product.type";
@@ -11,7 +11,6 @@ import {ProductService} from "../../services/product.service";
 import {environment} from "../../../../environments/environment";
 import {FormControl} from "@angular/forms";
 import {debounceTime} from "rxjs";
-import {LoaderService} from "../../services/loader.service";
 
 @Component({
   selector: 'app-header',
@@ -20,7 +19,6 @@ import {LoaderService} from "../../services/loader.service";
 })
 export class HeaderComponent implements OnInit {
 
-  // searchValue: string = '';
   products: ProductType[] = [];
   serverStaticPath = environment.serverStaticPath;
   showedSearch: boolean = false;
@@ -58,17 +56,16 @@ export class HeaderComponent implements OnInit {
 
     this.authService.isLogged$.subscribe((isLoggedIn: boolean) => {
       this.isLogged = isLoggedIn;
+      this.cartService.getCartCount()
+        .subscribe((data: DefaultResponseType | { count: number }) => {
+          if ((data as DefaultResponseType).error !== undefined) {
+            throw new Error((data as DefaultResponseType).message);
+          }
+          this.count = (data as { count: number }).count;
+        })
     })
 
-    this.cartService.getCartCount()
-      .subscribe((data: DefaultResponseType | { count: number }) => {
-        if ((data as DefaultResponseType).error !== undefined) {
-          throw new Error((data as DefaultResponseType).message);
-        }
-        this.count = (data as { count: number }).count;
 
-        // this.cartService.count = data.count;
-      })
 
     this.cartService.count$.subscribe(count => {
       this.count = count;
@@ -119,7 +116,6 @@ export class HeaderComponent implements OnInit {
 
   selectProduct(url: string) {
     this.router.navigate(['/catalog/' + url]);
-    // this.searchValue = '';
     this.searchField.setValue('');
     this.products = [];
   }
@@ -129,12 +125,5 @@ export class HeaderComponent implements OnInit {
       this.showedSearch = value;
     }, 100);
   }
-
-  // @HostListener('document:click', ['$event'])
-  // click(event: Event) {
-  //   if (this.showedSearch && (event.target as HTMLElement).className.indexOf('search-product') === -1) {
-  //     this.showedSearch = false;
-  //   }
-  // }
 
 }
